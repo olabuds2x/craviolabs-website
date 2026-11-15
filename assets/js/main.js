@@ -87,6 +87,8 @@
       navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     };
     navToggle.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+    // a tap on the dimmed page behind the open sheet closes it
+    nav.addEventListener('click', (ev) => { if (ev.target === nav && nav.classList.contains('open')) setMenu(false); });
     // a tap on any section link should close the panel behind it
     nav.querySelectorAll('.nav-links a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
     document.addEventListener('keydown', (ev) => {
@@ -96,6 +98,29 @@
     window.addEventListener('resize', () => {
       if (window.innerWidth > 920 && nav.classList.contains('open')) setMenu(false);
     }, { passive: true });
+  }
+
+  // ---- phone action bar: appears once the hero button has scrolled out of view,
+  // and steps aside while the closing section shows the same button ----
+  const mBar = document.getElementById('m-bar');
+  const heroActions = document.querySelector('.hx-actions');
+  const closing = document.getElementById('contact');
+  if (mBar && heroActions && 'IntersectionObserver' in window) {
+    let pastHero = false;
+    let atClosing = false;
+    const syncBar = () => {
+      const on = pastHero && !atClosing;
+      mBar.classList.toggle('is-on', on);
+      mBar.inert = !on;
+    };
+    new IntersectionObserver((entries) => {
+      const e = entries[0];
+      pastHero = !e.isIntersecting && e.boundingClientRect.top < 0;
+      syncBar();
+    }).observe(heroActions);
+    if (closing) {
+      new IntersectionObserver((entries) => { atClosing = entries[0].isIntersecting; syncBar(); }, { rootMargin: '0px 0px -25% 0px' }).observe(closing);
+    }
   }
 
   // conversion events (Vercel Web Analytics): label each contact click by
@@ -232,7 +257,7 @@
       button.addEventListener('click', () => {
         readTrigger = button;
         const region = button.closest('section[id], header');
-        readLocation = region ? (region.id || region.tagName.toLowerCase()) : 'page';
+        readLocation = button.dataset.readLocation || (region ? (region.id || region.tagName.toLowerCase()) : 'page');
         if (typeof window.va === 'function') window.va('event', { name: 'creative_read_open', data: { location: readLocation } });
         readDialog.showModal();
         document.documentElement.classList.add('video-is-open');
