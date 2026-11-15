@@ -51,6 +51,8 @@
   setTimeout(function () {
     const t1 = document.timeline ? (document.timeline.currentTime || 0) : 0;
     const live = t1 > t0;
+    // the hero entrance was opted into in <head>; withdraw it if animations cannot run
+    if (!live || reduce) document.documentElement.classList.remove('anim');
     if (live && !reduce) {
       document.documentElement.classList.add('motion');
       // mark on-screen items visible in the same tick so they animate in (no flash)
@@ -64,6 +66,17 @@
 
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', revealInView, { passive: true });
+
+  // ---- pointer light: cards carry a soft highlight that follows the cursor ----
+  if (window.matchMedia('(hover: hover)').matches) {
+    document.querySelectorAll('.model-card, .method-steps article').forEach((card) => {
+      card.addEventListener('pointermove', (ev) => {
+        const box = card.getBoundingClientRect();
+        card.style.setProperty('--mx', (ev.clientX - box.left) + 'px');
+        card.style.setProperty('--my', (ev.clientY - box.top) + 'px');
+      }, { passive: true });
+    });
+  }
 
   // ---- mobile disclosure menu ----
   const navToggle = document.getElementById('nav-toggle');
