@@ -1126,3 +1126,87 @@ button.nav-cta { font:inherit; font-size:14px; font-weight:500; cursor:pointer; 
 .read-done-pay[hidden],.read-done-reply[hidden],.read-done-nofit[hidden] { display:none; }
 .read-pay { justify-content:center; width:100%; min-height:50px; }
 .read-pay-note { margin:0; color:#bab8b4; font-size:13px; line-height:1.55; }
+
+/* ========== Hero v2 (2026-12-02): pitch on the left, one angle in three executions on the right, videos in their own band ========== */
+.hero-x { padding-top:132px; }
+.hx-grid { display:grid; grid-template-columns:minmax(0,1fr); gap:44px; }
+.hx-kicker { margin:0 0 18px; }
+.hero-x h1 { font-size:clamp(46px,5.4vw,80px); line-height:.98; letter-spacing:-.04em; }
+.hero-x h1 .hl { padding-bottom:.12em; margin-bottom:-.12em; }
+.hx-main .hx-lead { margin:26px 0 0; max-width:27em; font-size:clamp(17px,1.4vw,20px); line-height:1.5; }
+.hx-main .hx-offer { margin-top:18px; font-size:clamp(17px,1.35vw,19px); }
+.hx-main .hx-actions { margin-top:26px; }
+.hx-main .hx-micro { max-width:30em; }
+
+/* the work: a tall lead execution beside two smaller ones, each named by its format */
+.hx-angles { margin:0; }
+.hx-angle-grid { display:grid; grid-template-columns:minmax(0,1.6fr) minmax(0,1fr); gap:14px; margin:0; padding:0; list-style:none; }
+.hx-angle { display:flex; flex-direction:column; min-width:0; }
+.hx-angle-lead { grid-row:1 / 3; }
+.hx-angle a { position:relative; display:block; min-height:0; overflow:hidden; border-radius:14px; background:#f4efe6; box-shadow:0 0 0 1px var(--hair),0 24px 44px -26px #000; transition:transform .6s var(--e-out),box-shadow .6s ease; }
+.hx-angle-lead a { flex:1; }
+/* the exports carry a transparent margin and their own rounded corners: scale past them so the card edge is the ad's edge */
+.hx-angle img { display:block; width:100%; height:auto; transform:scale(1.045); }
+.hx-angle-lead img { height:100%; object-fit:cover; }
+.hx-angle a:focus-visible { outline:2px solid var(--accent); outline-offset:4px; }
+.hx-angle-tag { margin-top:9px; font-size:13px; font-weight:550; letter-spacing:.02em; color:#c9c7c3; }
+.hx-angles figcaption { margin-top:18px; font-size:14px; line-height:1.55; color:#a8a6a2; text-wrap:pretty; }
+.hx-angles figcaption strong { font-weight:600; color:var(--cream); }
+.hx-angles figcaption a { color:#fff; white-space:nowrap; text-decoration:underline; text-underline-offset:3px; text-decoration-color:#ffffff59; }
+.hx-angles figcaption a:hover { text-decoration-color:#fff; }
+@media(hover:hover) {
+ .hx-angle a:hover { transform:translateY(-4px); box-shadow:0 0 0 1px var(--hair-strong),0 30px 50px -24px #000; }
+}
+
+/* the videos: their own band under the pitch, each tile saying what the person talks about */
+.hx-proof.proof-videos { max-width:none; margin:56px 0 0; padding:28px 0 0; border-top:1px solid var(--hair); border-radius:0; }
+.hx-proof .proof-who em { display:block; margin-top:6px; font-family:'Instrument Serif',Georgia,serif; font-style:italic; font-size:17px; line-height:1.3; color:#edebe7; }
+
+@media(min-width:921px) {
+ .hx-grid { grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr); gap:clamp(40px,5vw,80px); align-items:center; }
+ /* same columns as the pitch and the ads above, so the tiles sit exactly under the work */
+ .hx-proof.proof-videos { display:grid; grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr); gap:clamp(40px,5vw,80px); align-items:start; }
+ /* smaller tiles: the videos support the pitch, they don't compete with the work above */
+ .hx-proof .proof-video-list { gap:14px; }
+ .hx-proof .proof-video-thumb { aspect-ratio:1; border-radius:12px; }
+ .hx-proof .proof-video-thumb img { object-position:50% 30%; }
+ .hx-proof .proof-video-thumb .video-play { right:8px; bottom:8px; width:28px; height:28px; font-size:9px; }
+ .hx-proof .proof-who span { font-size:12px; }
+ .hx-proof .proof-who em { font-size:15px; }
+ .hx-proof .hx-proof-label { margin:0; max-width:11em; font-size:clamp(22px,2vw,28px); line-height:1.2; letter-spacing:-.02em; font-weight:600; color:var(--cream); }
+}
+@media(max-width:920px) {
+ .hero-x { padding-top:104px; }
+ .hx-angles figcaption { font-size:13px; }
+ .hx-proof.proof-videos { margin-top:48px; padding-top:28px; }
+}
+@media(max-width:600px) {
+ .hero-x h1 { font-size:clamp(42px,12vw,56px); }
+ .hx-kicker { margin-bottom:12px; }
+ .hx-main .hx-lead { margin-top:18px; }
+ .hx-angle-grid { gap:10px; }
+ .hx-angle a { border-radius:10px; }
+ .hx-angle-tag { margin-top:7px; font-size:12px; }
+}
+
+/* entrance: kicker and headline first, then the copy, then the work dealt in from left to right */
+.anim .hx-kicker { animation:k-up .9s var(--e-out) both; }
+.anim .hx-angle { animation:k-up 1s var(--e-out) both; }
+.anim .hx-angle:nth-child(1) { animation-delay:.3s; }.anim .hx-angle:nth-child(2) { animation-delay:.4s; }.anim .hx-angle:nth-child(3) { animation-delay:.5s; }
+.anim .hx-angles figcaption { animation:k-up .9s var(--e-out) .6s both; }
+.anim .hx-proof-label,.anim .hx-proof li { animation:none; }
+@media(prefers-reduced-motion:reduce) { .hx-angle a { transition:none; }.hx-angle a:hover { transform:none; } }
+
+/* ========== Work cards as a sequence (2026-12-02): 01 insight, 02 angle, 03 the ads ========== */
+.project-thinking dt span,.project-step span { font-variant-numeric:tabular-nums; color:#fff; opacity:.55; margin-right:4px; }
+.project-thinking > div:first-child dd { max-width:40ch; }
+.project-thinking > div:first-child dd strong { display:block; margin-bottom:6px; font-size:20px; line-height:1.3; letter-spacing:-.015em; font-weight:600; color:var(--cream); }
+.project-thinking > div:last-child dd { font-family:'Instrument Serif',Georgia,serif; font-style:italic; font-size:28px; line-height:1.15; letter-spacing:0; color:#fff; }
+.project-step { position:absolute; z-index:2; top:14px; left:16px; padding:5px 10px; border-radius:100px; background:#0000005c; -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); font-size:11px; font-weight:550; letter-spacing:.06em; text-transform:uppercase; color:#c7b7ff; }
+@media(max-width:600px) {
+ .project-thinking > div:first-child dd strong { font-size:18px; }
+ .project-thinking > div:last-child dd { font-size:24px; }
+ .project-step { top:10px; left:12px; font-size:10px; }
+}
+/* phones and tablets put the ads above the copy, so the step number would read out of order */
+@media(max-width:920px) { .project-step { display:none; } }
