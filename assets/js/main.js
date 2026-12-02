@@ -245,54 +245,73 @@
     });
   }
 
-  // Creative Read request form, opened from the hero and the closing section.
-  const readDialog = document.querySelector('.read-dialog');
-  if (readDialog && typeof readDialog.showModal === 'function') {
-    const readForm = readDialog.querySelector('.read-form');
-    const readStatus = readDialog.querySelector('.read-status');
-    const readSubmit = readForm.querySelector('[type="submit"]');
-    let readTrigger;
-    let readLocation = 'page';
-    document.querySelectorAll('[data-read-open]').forEach((button) => {
+  // Order fit-check form: opened from every "Starter Pack" button, with the
+  // package preselected, and from /#order links on the work pages.
+  const orderDialog = document.querySelector('.order-dialog');
+  if (orderDialog && typeof orderDialog.showModal === 'function') {
+    const orderForm = orderDialog.querySelector('.order-form');
+    const orderStatus = orderDialog.querySelector('.read-status');
+    const orderSubmit = orderForm.querySelector('[type="submit"]');
+    const packageSelect = orderForm.querySelector('select[name="package"]');
+    const subject = orderForm.querySelector('input[name="_subject"]');
+    let orderTrigger;
+    let orderLocation = 'page';
+    const packageKey = () => packageSelect.selectedOptions[0]?.dataset.key || 'unsure';
+    const openOrder = (pkg, location, trigger) => {
+      orderTrigger = trigger;
+      orderLocation = location;
+      const option = Array.from(packageSelect.options).find((o) => o.dataset.key === pkg);
+      if (option) packageSelect.value = option.value;
+      if (typeof window.va === 'function') window.va('event', { name: 'order_open', data: { location, package: packageKey() } });
+      orderDialog.showModal();
+      document.documentElement.classList.add('video-is-open');
+    };
+    document.querySelectorAll('[data-order-open]').forEach((button) => {
       button.addEventListener('click', () => {
-        readTrigger = button;
-        const region = button.closest('section[id], header');
-        readLocation = button.dataset.readLocation || (region ? (region.id || region.tagName.toLowerCase()) : 'page');
-        if (typeof window.va === 'function') window.va('event', { name: 'creative_read_open', data: { location: readLocation } });
-        readDialog.showModal();
-        document.documentElement.classList.add('video-is-open');
+        const region = button.closest('section[id], header, nav');
+        const location = button.dataset.orderLocation || (region ? (region.id || region.tagName.toLowerCase()) : 'page');
+        openOrder(button.dataset.package || 'starter', location, button);
       });
     });
-    readDialog.querySelector('.video-close').addEventListener('click', () => readDialog.close());
-    readDialog.addEventListener('click', (event) => {
-      const box = readDialog.getBoundingClientRect();
-      if (event.target === readDialog && (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom)) readDialog.close();
+    // /#order (from the work pages) opens the form on arrival, or on a later hash change
+    const openFromHash = () => {
+      if (location.hash !== '#order') return;
+      history.replaceState(null, '', location.pathname + location.search);
+      if (!orderDialog.open) openOrder('starter', 'link', null);
+    };
+    openFromHash();
+    window.addEventListener('hashchange', openFromHash);
+    orderDialog.querySelector('.video-close').addEventListener('click', () => orderDialog.close());
+    orderDialog.addEventListener('click', (event) => {
+      const box = orderDialog.getBoundingClientRect();
+      if (event.target === orderDialog && (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom)) orderDialog.close();
     });
-    readDialog.addEventListener('close', () => {
+    orderDialog.addEventListener('close', () => {
       document.documentElement.classList.remove('video-is-open');
-      readTrigger?.focus({ preventScroll: true });
+      orderTrigger?.focus({ preventScroll: true });
     });
-    readForm.addEventListener('submit', async (event) => {
+    orderForm.addEventListener('submit', async (event) => {
       event.preventDefault();
-      readSubmit.disabled = true;
-      readStatus.textContent = '';
+      orderSubmit.disabled = true;
+      orderStatus.textContent = '';
+      subject.value = 'Kalvano order fit check: ' + packageSelect.value;
       try {
         const response = await fetch('https://formsubmit.co/ajax/hello@kalvano.com', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify(Object.fromEntries(new FormData(readForm)))
+          body: JSON.stringify(Object.fromEntries(new FormData(orderForm)))
         });
         const result = await response.json();
         if (!response.ok || String(result.success) !== 'true') throw new Error('not delivered');
-        if (typeof window.va === 'function') window.va('event', { name: 'creative_read_submit', data: { location: readLocation } });
-        readDialog.querySelector('.read-body').hidden = true;
-        const done = readDialog.querySelector('.read-done');
+        if (typeof window.va === 'function') window.va('event', { name: 'order_submit', data: { location: orderLocation, package: packageKey() } });
+        orderDialog.querySelector('.read-body').hidden = true;
+        const done = orderDialog.querySelector('.read-done');
         done.hidden = false;
         done.focus();
       } catch (error) {
-        readStatus.innerHTML = 'That didn’t send. Please email <a href="mailto:hello@kalvano.com?subject=Creative%20Read%20request">hello@kalvano.com</a> with your brand URL.';
+        orderStatus.innerHTML = 'That didn’t send. Please email <a href="mailto:hello@kalvano.com?subject=Kalvano%20order">hello@kalvano.com</a> with your brand URL and the package you want.';
       } finally {
-        readSubmit.disabled = false;
+        orderSubmit.disabled = false;
       }
     });
   }

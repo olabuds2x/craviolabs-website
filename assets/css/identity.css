@@ -1024,3 +1024,100 @@ nav.scrolled::before,#nav.open::before { opacity:1; transform:none; }
  .nav-links a.active { color:var(--violet); }
 }
 @media(max-width:380px) { .hx-actions .btn,.m-bar .btn { padding-inline:8px; font-size:14px; } }
+
+/* ========== Grand Slam offer (2026-12-01): Starter, Test and Engine; insight to ad on the first screen ========== */
+/* nav action is a button now (it opens the order form); keep the pill's type */
+button.nav-cta { font:inherit; font-size:14px; font-weight:500; cursor:pointer; }
+@media(max-width:600px) { button.nav-cta { font-size:12px; } }
+.btn { font-family:inherit; }
+
+/* hero: the entry offer in one line, under the lead */
+.hx-offer { margin-top:14px; font-size:18px; line-height:1.5; color:#c9c7c3; text-wrap:pretty; }
+.hx-offer strong { color:var(--cream); font-weight:600; }
+.anim .hx-offer { animation:k-up .9s var(--e-out) .4s both; }
+@media(max-width:600px) { .hx-offer { margin-top:10px; font-size:16px; } }
+
+/* hero: insight, angle and finished ad in one row, read left to right */
+.hx-path .hx-work-label { display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px 16px; }
+.hx-path .hx-work-label span { font-weight:400; color:#a8a6a2; }
+.hx-steps { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.9fr); gap:12px; align-items:stretch; }
+.hx-step { position:relative; display:flex; flex-direction:column; gap:14px; padding:24px; border:1px solid var(--hair); border-radius:18px; background:linear-gradient(180deg,#212121,#1a1a1a); }
+.hx-step-n { font-size:13px; font-weight:600; letter-spacing:.04em; color:var(--violet); }
+.hx-step p { margin:0; font-size:clamp(19px,1.7vw,24px); line-height:1.35; letter-spacing:-.02em; color:#edebe7; text-wrap:pretty; }
+.hx-step p strong { color:var(--cream); font-weight:650; }
+.hx-step:not(:last-child)::after { content:'→'; position:absolute; z-index:1; top:50%; right:-19px; display:grid; place-items:center; width:26px; height:26px; margin-top:-13px; border:1px solid var(--hair-strong); border-radius:50%; background:#131313; color:var(--violet); font-size:13px; }
+.hx-step-ad { padding:16px; }
+.hx-step-art { display:flex; flex-direction:column; gap:10px; color:#fff; text-decoration:none; border-radius:12px; }
+.hx-step-art img { display:block; width:100%; max-height:340px; object-fit:contain; object-position:left top; border-radius:10px; }
+.hx-step-more { font-size:14px; color:#a8a6a2; transition:color .2s ease; }
+.hx-step-art:hover .hx-step-more { color:#fff; }
+.hx-step-art:focus-visible { outline:2px solid var(--accent); outline-offset:4px; }
+@media(max-width:920px) {
+ .hx-steps { grid-template-columns:1fr 1fr; }
+ .hx-step-ad { grid-column:1 / -1; }
+ .hx-step:nth-child(2)::after { content:none; }
+ .hx-step-art img { max-height:420px; width:auto; max-width:100%; }
+}
+@media(max-width:600px) {
+ .hx-steps { grid-template-columns:1fr; gap:10px; }
+ .hx-step { padding:18px; gap:8px; }
+ .hx-step p { font-size:18px; }
+ .hx-step:not(:last-child)::after { content:'↓'; top:auto; right:auto; bottom:-17px; left:22px; margin:0; }
+ .hx-step:nth-child(2)::after { content:'↓'; }
+ .hx-step-ad { padding:14px; }
+ .hx-step-art img { max-height:300px; }
+}
+@media(prefers-reduced-motion:reduce) { .hx-step-more { transition:none; } }
+
+/* work cards: insight in small type, the angle as the line that lands */
+.project-thinking > div:first-child dd { font-size:15px; color:#c9c7c3; }
+
+/* pricing: three cards side by side; the Starter keeps the light, the others step back */
+@media(min-width:1101px) { .offer-grid.offer-grid-3 { grid-template-columns:repeat(3,minmax(0,1fr)); align-items:stretch; } }
+@media(min-width:921px) and (max-width:1100px) { .offer-grid.offer-grid-3 { grid-template-columns:1fr 1fr; }.offer-grid-3 > .model-card:first-child { grid-column:1 / -1; } }
+.offer-grid-3 .model-card.is-lead .model-feats { display:block; margin-top:1.6rem; }
+.offer-grid-3 .model-card .model-name { font-size:clamp(26px,2.3vw,30px); }
+.offer-grid-3 .model-card .model-price { font-size:clamp(40px,3.8vw,56px); }
+.offer-grid-3 .model-card.is-lead .model-feats li { font-size:15px; }
+.test-card .model-cta .btn { background:transparent; border:1px solid #ffffff40; color:#f4f6fb; box-shadow:none; }
+.test-card .model-cta .btn:hover { border-color:#fff; background:#ffffff0d; }
+
+/* the terms a buyer checks before ordering, in plain view under the cards */
+.offer-terms { max-width:var(--maxw); margin:24px auto 0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+.offer-terms > div { padding:24px; border:1px solid var(--hair); border-radius:22px; background:#1a1a1a; }
+.offer-terms h3 { margin:0 0 10px; font-size:17px; font-weight:600; letter-spacing:-.015em; color:var(--cream); }
+.offer-terms p { margin:0; font-size:15px; line-height:1.6; color:#c3c1bd; }
+@media(max-width:920px) { .offer-terms { grid-template-columns:1fr; } }
+@media(max-width:600px) { .offer-terms > div { padding:20px; border-radius:18px; } }
+
+/* two Test Packs against the Engine, behind a disclosure */
+.engine-compare { max-width:var(--maxw); margin:24px auto 0; }
+.engine-compare > summary { font-size:19px; }
+.engine-compare-body { padding:0 0 24px; overflow-x:auto; }
+.compare-table { width:100%; border-collapse:collapse; font-size:15px; line-height:1.5; font-variant-numeric:tabular-nums; }
+.compare-table th,.compare-table td { padding:12px 16px 12px 0; text-align:left; vertical-align:top; border-top:1px solid var(--hair); }
+.compare-table thead th { border-top:0; font-size:13px; font-weight:600; letter-spacing:.04em; color:#a8a6a2; }
+.compare-table thead th:last-child { color:var(--violet); }
+.compare-table tbody th { font-weight:500; color:#a8a6a2; width:28%; }
+.compare-table td { color:#c3c1bd; }
+.compare-table td:last-child { color:var(--cream); font-weight:550; }
+@media(max-width:600px) { .compare-table { font-size:14px; }.compare-table th,.compare-table td { padding:10px 10px 10px 0; }.engine-compare > summary { font-size:18px; } }
+
+/* order form: a little wider than the old request form, with paired fields */
+.order-dialog { width:min(580px,calc(100vw - 24px)); }
+.read-row { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+@media(max-width:520px) { .read-row { grid-template-columns:1fr; } }
+.read-field select,.read-field textarea { width:100%; min-height:46px; padding:10px 12px; border:1px solid #ffffff40; border-radius:10px; background:#131313; color:#fff; font:inherit; font-size:16px; font-weight:400; }
+.read-field textarea { resize:vertical; min-height:84px; line-height:1.5; }
+.read-field textarea::placeholder { color:#9c9a96; }
+.read-field select:focus-visible,.read-field textarea:focus-visible { outline:2px solid #c7b7ff; outline-offset:1px; }
+.read-check { display:grid; grid-template-columns:22px minmax(0,1fr); gap:10px; align-items:start; color:#c9c7c3; font-size:13px; line-height:1.55; cursor:pointer; }
+.read-check input { width:20px; height:20px; margin:1px 0 0; accent-color:var(--accent); cursor:pointer; }
+.read-check input:focus-visible { outline:2px solid #c7b7ff; outline-offset:2px; }
+/* desktop: statements sit on the ad's baseline, so the three cards read as one row, not two half-empty boxes */
+@media(min-width:921px) {
+ .hx-steps { grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,.8fr); }
+ .hx-step:not(.hx-step-ad) { justify-content:space-between; }
+ .hx-step-art img { max-height:300px; }
+}
+@media(min-width:921px) { .hx-step p { font-size:clamp(22px,2vw,28px); line-height:1.25; } }

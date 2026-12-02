@@ -1,25 +1,35 @@
-# Cravio Labs Website
+# Kalvano Website
 
-Marketing site for [Cravio Labs](https://craviolabs.com), the creative performance studio for trading and fintech brands.
+Marketing site for [Kalvano](https://kalvano.com), a performance ad creative studio. Formerly Cravio Labs, which is why the project folder still uses that name.
 
-A fully static, dependency-free site built with vanilla HTML, CSS, and JavaScript. No framework, no build step, no external requests: fonts are self-hosted variable fonts subset by unicode range.
+A static site built with vanilla HTML, CSS, and JavaScript. No framework, no build step, no package dependencies. Fonts are self-hosted variable fonts subset by unicode range.
+
+The site does make a few external requests: Calendly for booking links, FormSubmit for the order fit-check form, YouTube once a visitor chooses a video, and Vercel Analytics.
 
 ## Structure
 
 ```
-index.html              Single-page site
+index.html              Homepage
+work/                   Concept project pages (career-move, order-the-coffee, shared-notes)
 assets/
-  css/base.css          Design tokens, font faces, primitives (nav, buttons, footer)
-  css/sections.css      Section-level styles (hero, services, work, process, CTA)
-  js/main.js            Interactions: scroll reveals, nav state, smooth anchors
-  fonts/                Self-hosted variable fonts (Schibsted Grotesk, Hanken Grotesk, Newsreader)
+  css/base.css          Font faces, primitives, reveal system
+  css/sections.css      Older section-level styles
+  css/theme.css         Shared theme overrides: Archivo headlines, pill buttons
+  css/launch.css        Page layouts and, from line 190, the current navy and orange colours
+  css/identity.css      Current layer: new work goes here
+  js/main.js            Interactions: reveals, nav, hero reel, video player, order form, analytics events
+  fonts/                Self-hosted fonts. Archivo and Instrument Serif are in use; the others are leftovers
+  video/                Hero loop and poster, plus render sources that do not deploy
+  img/                  Site images
   favicon.svg           Brand favicon
-  og.png                Social share image (1200 x 630)
+  og-v*.jpg             Social share images (1200 x 630). index.html names the current one
 ```
+
+The stylesheets load in the order listed above on every page, and later files override earlier ones. Check the later files before changing a rule.
 
 ## Run locally
 
-Any static file server works. For example:
+Any static file server works, run from the repository root because some paths are root-absolute. For example:
 
 ```sh
 python3 -m http.server 8000
@@ -31,7 +41,9 @@ Then open http://localhost:8000.
 
 Deployed on Vercel as a static site. No build command; the output directory is the repository root.
 
+`vercel --prod` uploads the local working directory, not the git tree, so `.gitignore` does not protect anything. `.vercelignore` is an allow-list: only `index.html`, `robots.txt`, `sitemap.xml`, `assets` and `work` ship, and `assets/video` ships only the hero loop and its poster. Add anything new that the site needs, and keep it an allow-list.
+
 ## Notes
 
 - Reveal animations respect `prefers-reduced-motion` and degrade safely without JavaScript (content is visible by default).
-- The hero reel and work gallery contain illustrative concept creative, not client campaigns.
+- The hero reel and work pages contain illustrative concept creative, not client campaigns.
