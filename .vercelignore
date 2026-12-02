@@ -23,3 +23,5 @@
 !/assets/video/kalvano-hero-square.mp4
 !/assets/video/kalvano-hero-square-640.mp4
 !/assets/video/kalvano-hero-square-poster.jpg
+# source for the share image (og-v*.jpg): rendered locally, never served
+/assets/og-card.html
