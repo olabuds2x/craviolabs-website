@@ -501,7 +501,7 @@
 <dialog class="read-dialog order-dialog" aria-labelledby="order-dialog-title">
  <div class="video-dialog-header"><h2 id="order-dialog-title">Start your order</h2><button class="video-close" type="button" aria-label="Close form">×</button></div>
  <div class="read-body">
-  <p class="read-intro">A short fit check. For the Starter, you can pay straight after sending it. For other packages, we email the scope, payment terms and a payment link within 1 to 2 business days.</p>
+  <p class="read-intro">Three quick questions. Starter orders go straight to secure checkout. For other packages, we email the scope and a payment link within 1 to 2 business days.</p>
   <form class="read-form order-form" action="https://formsubmit.co/hello@kalvano.com" method="POST">
    <input type="hidden" name="_subject" value="Kalvano order fit check">
    <input type="hidden" name="_captcha" value="false">
@@ -513,29 +513,19 @@
     <option value="Creative Engine ($2,350/month)" data-key="engine">Creative Engine · $2,350/month</option>
     <option value="Not sure yet" data-key="unsure">Not sure yet</option>
    </select></label>
-   <div class="read-row">
-    <label class="read-field"><span>Name</span><input type="text" name="name" autocomplete="name" required></label>
-    <label class="read-field"><span>Role</span><input type="text" name="role" autocomplete="organization-title" placeholder="Founder, growth lead" required></label>
-   </div>
    <label class="read-field"><span>Work email</span><input type="email" name="email" autocomplete="email" required></label>
    <label class="read-field"><span>Brand or site URL</span><input type="text" name="brand_url" inputmode="url" autocomplete="url" placeholder="yourbrand.com" required></label>
-   <label class="read-field"><span>What do you sell?</span><input type="text" name="product" placeholder="Product, app, course or service" required></label>
    <label class="read-field"><span>Approximate monthly Meta ad spend</span><select name="meta_spend" required>
     <option value="" selected disabled>Choose one</option>
-    <option>Not running Meta ads yet</option>
+    <option value="Not running Meta ads yet" data-fit="no">Not running Meta ads yet</option>
     <option>Under $5,000</option>
     <option>$5,000 to $20,000</option>
     <option>$20,000 to $50,000</option>
     <option>Over $50,000</option>
    </select></label>
-   <label class="read-field"><span>What gets in the way of new ads right now?</span><textarea name="creative_bottleneck" rows="3" required></textarea></label>
-   <label class="read-field"><span>Who approves claims and creative?</span><input type="text" name="approver" placeholder="Name and email" required></label>
-   <div class="read-row">
-    <label class="read-field"><span>Brand assets link <small>(optional)</small></span><input type="text" name="asset_link" inputmode="url" placeholder="Drive, Dropbox or Figma"></label>
-    <label class="read-field"><span>Launch deadline <small>(optional)</small></span><input type="text" name="launch_deadline" placeholder="For example, 15 January"></label>
-   </div>
+   <label class="read-field"><span>What gets in the way of new ads right now? <small>(optional)</small></span><input type="text" name="creative_bottleneck" placeholder="For example, no designer, same angles, no time"></label>
    <label class="read-check"><input type="checkbox" name="scope_accepted" value="Yes" required><span>I accept the package scope: fixed ad and angle counts, 3 sizes per ad, 1 consolidated revision round and no performance guarantee.</span></label>
-   <button type="submit" class="btn btn-primary">Send my fit check</button>
+   <button type="submit" class="btn btn-primary">Continue to payment</button>
    <p class="read-status" role="status"></p>
    <p class="read-privacy">We use these details only to reply to your request. They reach us through FormSubmit, our form provider.</p>
   </form>
@@ -548,6 +538,7 @@
    <p class="read-pay-note">If we review your details and can’t take the job on, we refund you in full within 2 business days. Prefer to pay later? We’ll also email you within 1 to 2 business days.</p>
   </div>
   <p class="read-done-reply">We’ll reply by email within 1 to 2 business days. If it’s a fit, we’ll send the scope, payment terms and a payment link.</p>
+  <p class="read-done-nofit" hidden>The Starter is built for brands already running Meta ads, so we’ll look at your details and reply by email within 1 to 2 business days.</p>
  </div>
 </dialog>
 <script src="assets/js/main.js"></script>

@@ -257,11 +257,15 @@
     let orderTrigger;
     let orderLocation = 'page';
     const packageKey = () => packageSelect.selectedOptions[0]?.dataset.key || 'unsure';
+    // the button says what happens next: checkout for the Starter, a reply for the rest
+    const syncSubmit = () => { orderSubmit.textContent = packageKey() === 'starter' ? 'Continue to payment' : 'Send my details'; };
+    packageSelect.addEventListener('change', syncSubmit);
     const openOrder = (pkg, location, trigger) => {
       orderTrigger = trigger;
       orderLocation = location;
       const option = Array.from(packageSelect.options).find((o) => o.dataset.key === pkg);
       if (option) packageSelect.value = option.value;
+      syncSubmit();
       if (typeof window.va === 'function') window.va('event', { name: 'order_open', data: { location, package: packageKey() } });
       orderDialog.showModal();
       document.documentElement.classList.add('video-is-open');
@@ -310,9 +314,12 @@
         orderDialog.querySelector('.read-body').hidden = true;
         const done = orderDialog.querySelector('.read-done');
         // Starter buyers can pay straight away; other packages are scoped by email first
-        const isStarter = packageKey() === 'starter';
+        // ...unless they aren't running Meta ads yet, in which case we look before taking money
+        const noMeta = orderForm.querySelector('select[name="meta_spend"]').selectedOptions[0]?.dataset.fit === 'no';
+        const isStarter = packageKey() === 'starter' && !noMeta;
         done.querySelector('.read-done-pay').hidden = !isStarter;
-        done.querySelector('.read-done-reply').hidden = isStarter;
+        done.querySelector('.read-done-reply').hidden = isStarter || noMeta;
+        done.querySelector('.read-done-nofit').hidden = !noMeta;
         if (isStarter) {
           // prefill the email and tag the payment with the brand, so it matches the fit check
           const pay = done.querySelector('.read-pay');
