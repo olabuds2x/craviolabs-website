@@ -329,6 +329,9 @@
           const ref = String(data.get('brand_url') || '').replace(/^https?:\/\//, '').replace(/[^A-Za-z0-9_-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 200);
           if (ref) url.searchParams.set('client_reference_id', ref);
           pay.href = url.toString();
+          // qualified Starter buyers go straight to checkout; the screen below is only a fallback
+          if (typeof window.va === 'function') window.va('event', { name: 'checkout_redirect', data: { location: orderLocation, package: 'starter' } });
+          setTimeout(() => { window.location.assign(pay.href); }, 300);
         }
         done.hidden = false;
         done.focus();
