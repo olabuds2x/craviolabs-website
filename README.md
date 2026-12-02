@@ -4,7 +4,7 @@ Marketing site for [Kalvano](https://kalvano.com), a performance ad creative stu
 
 A static site built with vanilla HTML, CSS, and JavaScript. No framework, no build step, no package dependencies. Fonts are self-hosted variable fonts subset by unicode range.
 
-The site does make a few external requests: Calendly for booking links, FormSubmit for the order fit-check form, YouTube once a visitor chooses a video, and Vercel Analytics.
+The site does make a few external requests: Calendly for booking links, FormSubmit for the order fit-check form, Stripe Checkout for Starter payments, YouTube once a visitor chooses a video, and Vercel Analytics.
 
 ## Structure
 

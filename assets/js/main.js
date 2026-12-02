@@ -290,6 +290,9 @@
       document.documentElement.classList.remove('video-is-open');
       orderTrigger?.focus({ preventScroll: true });
     });
+    orderDialog.querySelector('.read-pay').addEventListener('click', () => {
+      if (typeof window.va === 'function') window.va('event', { name: 'checkout_click', data: { location: orderLocation, package: 'starter' } });
+    });
     orderForm.addEventListener('submit', async (event) => {
       event.preventDefault();
       orderSubmit.disabled = true;
@@ -306,6 +309,20 @@
         if (typeof window.va === 'function') window.va('event', { name: 'order_submit', data: { location: orderLocation, package: packageKey() } });
         orderDialog.querySelector('.read-body').hidden = true;
         const done = orderDialog.querySelector('.read-done');
+        // Starter buyers can pay straight away; other packages are scoped by email first
+        const isStarter = packageKey() === 'starter';
+        done.querySelector('.read-done-pay').hidden = !isStarter;
+        done.querySelector('.read-done-reply').hidden = isStarter;
+        if (isStarter) {
+          // prefill the email and tag the payment with the brand, so it matches the fit check
+          const pay = done.querySelector('.read-pay');
+          const data = new FormData(orderForm);
+          const url = new URL(pay.href);
+          url.searchParams.set('prefilled_email', String(data.get('email') || ''));
+          const ref = String(data.get('brand_url') || '').replace(/^https?:\/\//, '').replace(/[^A-Za-z0-9_-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 200);
+          if (ref) url.searchParams.set('client_reference_id', ref);
+          pay.href = url.toString();
+        }
         done.hidden = false;
         done.focus();
       } catch (error) {
