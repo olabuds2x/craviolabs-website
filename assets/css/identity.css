@@ -1164,16 +1164,6 @@ button.nav-cta { font:inherit; font-size:14px; font-weight:500; cursor:pointer; 
 
 @media(min-width:921px) {
  .hx-grid { grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr); gap:clamp(40px,5vw,80px); align-items:center; }
- /* same columns as the pitch and the ads above, so the tiles sit exactly under the work */
- .hx-proof.proof-videos { display:grid; grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr); gap:clamp(40px,5vw,80px); align-items:start; }
- /* smaller tiles: the videos support the pitch, they don't compete with the work above */
- .hx-proof .proof-video-list { gap:14px; }
- .hx-proof .proof-video-thumb { aspect-ratio:1; border-radius:12px; }
- .hx-proof .proof-video-thumb img { object-position:50% 30%; }
- .hx-proof .proof-video-thumb .video-play { right:8px; bottom:8px; width:28px; height:28px; font-size:9px; }
- .hx-proof .proof-who span { font-size:12px; }
- .hx-proof .proof-who em { font-size:15px; }
- .hx-proof .hx-proof-label { margin:0; max-width:11em; font-size:clamp(22px,2vw,28px); line-height:1.2; letter-spacing:-.02em; font-weight:600; color:var(--cream); }
 }
 @media(max-width:920px) {
  .hero-x { padding-top:104px; }
@@ -1210,3 +1200,38 @@ button.nav-cta { font:inherit; font-size:14px; font-weight:500; cursor:pointer; 
 }
 /* phones and tablets put the ads above the copy, so the step number would read out of order */
 @media(max-width:920px) { .project-step { display:none; } }
+
+/* ========== Hero refinements (2026-12-03): three-line headline, angles in the offer, testimonial cards ========== */
+/* desktop: "Not just more ads." holds one line, so the pitch and the button sit higher; phones still wrap it */
+@media(min-width:921px) { .hero-x h1 { font-size:clamp(40px,4.6vw,66px); line-height:1; } }
+
+/* testimonials: heading across the top, then one compact card per video using the full width */
+.hx-proof-head { margin-bottom:24px; }
+.hx-proof .hx-proof-label { margin:0; font-size:clamp(22px,2vw,28px); line-height:1.2; letter-spacing:-.02em; font-weight:600; color:var(--cream); }
+.hx-proof-head p { margin:6px 0 0; font-size:16px; line-height:1.5; color:#a8a6a2; }
+.hx-proof .proof-video-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr)); gap:14px; }
+.hx-proof .proof-video { display:grid; grid-template-columns:104px minmax(0,1fr); gap:18px; align-items:center; height:100%; padding:12px 18px 12px 12px; border:1px solid var(--hair); border-radius:18px; background:#ffffff05; transition:border-color .25s ease,background-color .25s ease; }
+.hx-proof .proof-video-thumb { aspect-ratio:4/5; border-radius:11px; }
+.hx-proof .proof-video-thumb img { object-position:50% 50%; }
+.hx-proof .proof-video-thumb .video-play { right:6px; bottom:6px; width:26px; height:26px; padding-left:2px; font-size:8px; }
+.hx-proof .proof-who { margin:0; }
+.hx-proof .proof-who strong { font-size:16px; }
+.hx-proof .proof-who span { margin-top:2px; font-size:13px; }
+.hx-proof .proof-who em { margin-top:8px; font-size:17px; }
+@media(hover:hover) {
+ .hx-proof .proof-video:hover { border-color:var(--hair-strong); background:#ffffff0a; }
+ .hx-proof .proof-video:hover .proof-video-thumb img { transform:scale(1.06); }
+}
+.hx-proof .proof-video:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+/* phones: the cards stack, so the swipe rail is switched off here */
+@media(max-width:600px) {
+ .hx-proof .proof-video-list { display:grid; grid-template-columns:1fr; gap:10px; margin-inline:0; padding-inline:0; overflow:visible; scroll-snap-type:none; }
+ .hx-proof .proof-video-list > li { flex:none; }
+ .hx-proof .proof-video { grid-template-columns:84px minmax(0,1fr); gap:14px; padding:10px 14px 10px 10px; border-radius:16px; }
+ .hx-proof .proof-who span { font-size:12px; }
+ .hx-proof .proof-who em { font-size:16px; }
+}
+@media(prefers-reduced-motion:reduce) { .hx-proof .proof-video { transition:none; } }
+
+/* floating nav: a firmer glass, so the page behind it no longer competes with the links */
+nav::before { background:#161616eb; -webkit-backdrop-filter:blur(16px) saturate(1.4); backdrop-filter:blur(16px) saturate(1.4); }
