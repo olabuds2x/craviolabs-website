@@ -245,6 +245,41 @@
     });
   }
 
+  // ---- teardown panels: one open at a time on wider screens (click, or a
+  // short hover); on phones CSS stacks all three open, so the buttons step back ----
+  const panelSet = document.querySelector('[data-td-panels]');
+  if (panelSet) {
+    const panels = [...panelSet.querySelectorAll('.td-panel')];
+    const stacked = window.matchMedia('(max-width: 720px)');
+    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+    const open = (target) => {
+      panels.forEach((panel) => {
+        const isOpen = panel === target;
+        panel.classList.toggle('is-open', isOpen);
+        panel.querySelector('.td-panel-btn').setAttribute('aria-expanded', String(isOpen || stacked.matches));
+      });
+    };
+    const sync = () => {
+      panels.forEach((panel) => {
+        const button = panel.querySelector('.td-panel-btn');
+        if (stacked.matches) button.setAttribute('tabindex', '-1');
+        else button.removeAttribute('tabindex');
+      });
+      open(panels.find((panel) => panel.classList.contains('is-open')) || panels[0]);
+    };
+    let hoverTimer;
+    panels.forEach((panel) => {
+      panel.querySelector('.td-panel-btn').addEventListener('click', () => { if (!stacked.matches) open(panel); });
+      panel.addEventListener('mouseenter', () => {
+        if (stacked.matches || !finePointer.matches || panel.classList.contains('is-open')) return;
+        hoverTimer = setTimeout(() => open(panel), 160);
+      });
+      panel.addEventListener('mouseleave', () => clearTimeout(hoverTimer));
+    });
+    stacked.addEventListener('change', sync);
+    sync();
+  }
+
   // Order fit-check form: opened from every "Starter Pack" button, with the
   // package preselected, and from /#order links on the work pages.
   const orderDialog = document.querySelector('.order-dialog');

@@ -1239,8 +1239,6 @@ nav::before { background:#161616eb; -webkit-backdrop-filter:blur(16px) saturate(
 /* ========== Creative Teardowns (2026-12-08): real-brand teardowns lead, the made-up brand studies fill out the wall ========== */
 .td-head { max-width:1120px; }
 .td-head h2 { margin-top:18px; }
-.td-process { display:flex; flex-wrap:wrap; justify-content:center; gap:6px 0; margin:22px 0 0; padding:0; list-style:none; font-size:16px; font-weight:500; letter-spacing:-.005em; color:#d6d4d0; }
-.td-process li + li::before { content:'→'; margin:0 14px; color:var(--violet); }
 
 /* proof row: two numbers that sit with their captions at every width */
 .td-proof { max-width:1120px; margin:0 auto; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
@@ -1313,8 +1311,6 @@ nav::before { background:#161616eb; -webkit-backdrop-filter:blur(16px) saturate(
  .td-s3 .td-study-art img { width:31%; }.td-s3 .td-study-art img:nth-child(2) { width:37%; }
 }
 @media(max-width:600px) {
- .td-process { font-size:14px; }
- .td-process li + li::before { margin:0 9px; }
  .td-proof { gap:10px; }
  .td-stat { flex-direction:column; gap:8px; padding:18px; border-radius:18px; }
  .td-stat strong { font-size:40px; }
@@ -1336,7 +1332,7 @@ nav::before { background:#161616eb; -webkit-backdrop-filter:blur(16px) saturate(
 @media(prefers-reduced-motion:reduce) { .td-card,.td-pair a,.td-study-art img,.td-link span { transition:none; } }
 
 /* teardown pages: the study shell, with the tests set as cards and the AG1 concepts in pairs */
-.td-page .study-heading .study-brand-tag { color:var(--cream); }
+.td-page .study-heading .study-brand-tag { color:#161616; }
 .td-page .study-chapter h2 { margin-bottom:18px; }
 .td-tests { display:grid; gap:14px; margin-top:28px; }
 .td-test { padding:26px 28px; border:1px solid var(--hair); border-radius:20px; background:#1a1a1a; }
@@ -1353,3 +1349,88 @@ nav::before { background:#161616eb; -webkit-backdrop-filter:blur(16px) saturate(
 .td-page-fineprint { padding:0 var(--gutter); margin:28px auto 8px; }
 @media(min-width:721px) { .td-tests-pair { grid-template-columns:repeat(2,minmax(0,1fr)); }.td-tests-pair .td-test figure { max-width:none; } }
 @media(max-width:600px) { .td-test { padding:22px 20px; border-radius:18px; }.td-read { padding:18px 20px; } }
+
+/* ========== Teardown panels (2026-12-08): problem, angle, ads, then the AG1 pair as the payoff ========== */
+.td-head { grid-template-columns:1fr; margin-bottom:clamp(36px,4vw,52px); }
+.td-panels { max-width:1120px; margin:0 auto; display:flex; gap:14px; height:clamp(360px,34vw,440px); }
+.td-panel { --panel:#b4a1fb; position:relative; display:flex; flex-direction:column; flex:0 0 clamp(104px,11vw,150px); min-width:0; overflow:hidden; padding:28px clamp(24px,2.6vw,36px) 32px; border-radius:24px; background:var(--panel); color:#161616; transition:flex-grow .7s var(--e-out),flex-basis .7s var(--e-out); }
+.td-p2 { --panel:#ff6a1b; }.td-p3 { --panel:#ffcb53; }
+.td-panel.is-open { flex:1 1 0; }
+.td-panel-head { flex:1; display:flex; min-height:0; margin:0; font:inherit; }
+.td-panel-btn { display:flex; flex-direction:column; justify-content:space-between; align-items:flex-start; width:100%; padding:0; border:0; background:none; color:inherit; font:inherit; text-align:left; cursor:pointer; }
+.td-panel-btn::after { content:''; position:absolute; inset:0; border-radius:inherit; }
+.td-panel-btn:focus-visible { outline:none; }
+.td-panel-btn:focus-visible::after { outline:2px solid #fff; outline-offset:3px; }
+.td-panel-num { font-size:clamp(56px,6vw,88px); line-height:.85; letter-spacing:-.06em; font-weight:700; font-variant-numeric:tabular-nums; color:#16161666; }
+.td-panel-title { font-size:clamp(28px,3vw,42px); line-height:1.05; letter-spacing:-.04em; font-weight:700; white-space:nowrap; }
+.td-panel:not(.is-open) .td-panel-title { font-size:clamp(20px,1.9vw,26px); letter-spacing:-.025em; writing-mode:vertical-rl; transform:rotate(180deg); }
+.td-panel-body { flex:none; }
+.td-panel-body p { width:min(44ch,52vw); margin:16px 0 0; font-size:clamp(18px,1.5vw,20px); line-height:1.45; letter-spacing:-.01em; font-weight:500; text-wrap:pretty; }
+.td-panel-art { position:absolute; top:26px; right:clamp(22px,2.6vw,36px); width:clamp(150px,17vw,220px); height:auto; fill:none; stroke:#161616; stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round; }
+.td-panel-art .td-art-fill { fill:#161616; }
+.td-panel:not(.is-open) .td-panel-body { position:absolute; visibility:hidden; opacity:0; }
+.td-panel.is-open .td-panel-body { animation:td-panel-in .5s .2s var(--e-out) both; }
+@keyframes td-panel-in { from { opacity:0; transform:translateY(10px); } }
+@media(hover:hover) { .td-panel:not(.is-open):hover { filter:brightness(1.06); } }
+/* the payoff sits right under the panels */
+.td-panels + .td-feature { margin-top:14px; }
+.td-feature + .td-proof { margin-top:14px; }
+.td-pair figcaption { flex-direction:column; gap:3px; }
+
+@media(max-width:720px) {
+ /* phones and small tablets: all three open, stacked, nothing hidden */
+ .td-panels { flex-direction:column; height:auto; gap:10px; }
+ .td-panel,.td-panel.is-open { flex:none; padding:22px 22px 24px; border-radius:20px; }
+ .td-panel-head { flex:none; }
+ .td-panel-btn { flex-direction:row; align-items:baseline; justify-content:flex-start; gap:14px; cursor:default; }
+ .td-panel-btn::after { content:none; }
+ .td-panel-num { font-size:44px; }
+ .td-panel:not(.is-open) .td-panel-title,.td-panel-title { font-size:28px; writing-mode:horizontal-tb; transform:none; white-space:normal; }
+ .td-panel:not(.is-open) .td-panel-body { position:static; visibility:visible; opacity:1; }
+ .td-panel.is-open .td-panel-body { animation:none; }
+ .td-panel-body p { width:auto; max-width:40ch; margin-top:12px; font-size:17px; }
+ .td-panel-art { top:24px; right:20px; width:64px; stroke-width:4; }
+}
+@media(prefers-reduced-motion:reduce) { .td-panel { transition:none; }.td-panel.is-open .td-panel-body { animation:none; } }
+
+/* ========== AG1 Creative Showcase (2026-12-08): the ads straight after the intro, the thinking after the ads ========== */
+.td-show-page .study-heading { margin-bottom:clamp(36px,4vw,52px); }
+.td-show { max-width:1120px; margin:0 auto; padding:0 var(--gutter); }
+.td-show-label { display:flex; flex-wrap:wrap; justify-content:center; gap:4px 12px; margin:0 0 20px; font-size:12px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--violet); }
+.td-show-label span + span { font-weight:500; letter-spacing:.02em; text-transform:none; color:#a8a6a2; }
+.td-show-label span + span::before { content:''; display:inline-block; width:4px; height:4px; margin:0 12px 2px 0; border-radius:50%; background:#ffffff40; vertical-align:middle; }
+.td-show-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(16px,2vw,24px); padding:clamp(16px,2.4vw,32px); border:1px solid var(--hair); border-radius:28px; background:radial-gradient(70% 90% at 80% 0%,#1f4a3a66,transparent 70%),linear-gradient(180deg,#1b1f1c,#171717); }
+.td-show-pair figure { margin:0; min-width:0; }
+.td-show-pair img { display:block; width:100%; height:auto; aspect-ratio:4/5; border-radius:16px; box-shadow:0 0 0 1px #ffffff1a,0 30px 60px -30px #000; }
+.td-show-pair figcaption { display:flex; flex-direction:column; gap:4px; margin-top:16px; padding:0 4px; }
+.td-show-pair figcaption strong { font-size:clamp(19px,1.8vw,22px); line-height:1.2; letter-spacing:-.02em; font-weight:600; color:var(--cream); }
+.td-show-pair figcaption span { font-size:16px; line-height:1.5; color:#c3c1bd; }
+.td-show-narrative .study-chapter:first-child { padding-top:clamp(56px,7vw,84px); padding-bottom:0; border-bottom:0; }
+.td-howtest { margin:36px 0 24px; padding:clamp(24px,3vw,34px); border:1px solid #b4a1fb40; border-radius:22px; background:#b4a1fb12; }
+.td-howtest h2 { margin:0 0 12px; font-size:13px; line-height:1.4; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--violet); }
+.td-howtest p { margin:0; font-size:clamp(19px,1.8vw,22px); line-height:1.5; letter-spacing:-.01em; color:var(--cream); text-wrap:pretty; }
+@media(max-width:600px) {
+ .td-show-pair { grid-template-columns:1fr; gap:26px; padding:14px; border-radius:22px; }
+ .td-show-label { flex-direction:column; align-items:flex-start; }
+ .td-show-label span + span::before { content:none; }
+}
+
+/* ========== Teardown evidence (2026-12-08): the brand's original ad, framed apart from Kalvano work, and the decision the test informs ========== */
+.td-ref { margin:30px 0 0; padding:18px 18px 20px; border:1px dashed #ffffff2e; border-radius:20px; background:#ffffff08; }
+.td-ref-label { display:block; margin:0 0 14px; font-size:12px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:#a8a6a2; }
+.td-ref img { display:block; width:100%; max-width:400px; height:auto; border-radius:12px; box-shadow:0 0 0 1px #ffffff1a; }
+.td-ref figcaption { margin-top:16px; }
+.td-ref figcaption p { margin:0; max-width:52ch; font-size:16px; line-height:1.6; color:#e4e2de; text-wrap:pretty; }
+.td-ref-src { display:block; margin-top:8px; font-size:13px; color:#a8a6a2; }
+@media(min-width:721px) {
+ .td-ref { display:grid; grid-template-columns:minmax(0,340px) minmax(0,1fr); grid-template-rows:auto 1fr; column-gap:26px; padding:22px; }
+ .td-ref-label { grid-column:1 / -1; }
+ .td-ref figcaption { margin-top:0; align-self:end; }
+}
+.td-decide { margin-top:14px; padding:22px 26px; border-left:2px solid #ffcb53; border-radius:0 14px 14px 0; background:#ffcb530d; }
+.td-decide strong { display:block; margin-bottom:6px; font-size:13px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:#ffcb53; }
+.td-decide p { margin:0; font-size:16px; line-height:1.7; color:#e4e2de; }
+.td-howtest .td-howtest-decide { margin-top:16px; padding-top:16px; border-top:1px solid #b4a1fb33; font-size:17px; line-height:1.6; color:#d6d4d0; }
+.td-howtest-decide strong { font-weight:600; color:var(--cream); }
+.td-show-narrative .study-chapter { padding-bottom:0; border-bottom:0; }
+@media(max-width:600px) { .td-ref { padding:14px 14px 16px; }.td-decide { padding:18px 20px; } }
