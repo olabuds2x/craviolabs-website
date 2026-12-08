@@ -11,6 +11,7 @@ The site does make a few external requests: Calendly for booking links, FormSubm
 ```
 index.html              Homepage
 work/                   Concept project pages (career-move, order-the-coffee, shared-notes)
+teardowns/              Creative Teardown pages (ag1, codecademy, graza, hexclad, lmnt). Each is the same template: copy one, change the copy, add a homepage card, the sitemap entry and its place in the Next teardown loop
 assets/
   css/base.css          Font faces, primitives, reveal system
   css/sections.css      Older section-level styles
@@ -46,4 +47,5 @@ Deployed on Vercel as a static site. No build command; the output directory is t
 ## Notes
 
 - Reveal animations respect `prefers-reduced-motion` and degrade safely without JavaScript (content is visible by default).
-- The hero reel and work pages contain illustrative concept creative, not client campaigns.
+- The hero reel and work pages use made-up brands (Lingo34x, FocusAI, LalaCourse), not client campaigns. Say so once, in the fine print, not on every block.
+- Creative Teardowns are independent analysis of real brands. Never call them case studies or list those brands as clients, and keep the fine-print note at the foot of the homepage section and of each teardown page.

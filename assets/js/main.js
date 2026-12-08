@@ -277,11 +277,13 @@
         openOrder(button.dataset.package || 'starter', location, button);
       });
     });
-    // /#order (from the work pages) opens the form on arrival, or on a later hash change
+    // /#order (from the work pages) opens the form on arrival, or on a later hash change.
+    // /#fit-check (from the teardown pages) opens the same form without choosing a pack.
     const openFromHash = () => {
-      if (location.hash !== '#order') return;
+      const pkg = { '#order': 'starter', '#fit-check': 'unsure' }[location.hash];
+      if (!pkg) return;
       history.replaceState(null, '', location.pathname + location.search);
-      if (!orderDialog.open) openOrder('starter', 'link', null);
+      if (!orderDialog.open) openOrder(pkg, pkg === 'unsure' ? 'teardown' : 'link', null);
     };
     openFromHash();
     window.addEventListener('hashchange', openFromHash);
