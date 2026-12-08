@@ -209,7 +209,7 @@
       link.addEventListener('click', (event) => {
         // counted before any early return, so modifier-clicks out to YouTube still register
         if (typeof window.va === 'function') {
-          const placement = link.closest('.proof-videos') ? 'hero_strip' : 'full_section';
+          const placement = link.closest('.proof-videos') ? 'proof_strip' : 'full_section';
           window.va('event', { name: 'video_play', data: { video: link.dataset.videoTitle, placement } });
         }
         if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
