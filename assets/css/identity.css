@@ -1434,3 +1434,9 @@ nav::before { background:#161616eb; -webkit-backdrop-filter:blur(16px) saturate(
 .td-howtest-decide strong { font-weight:600; color:var(--cream); }
 .td-show-narrative .study-chapter { padding-bottom:0; border-bottom:0; }
 @media(max-width:600px) { .td-ref { padding:14px 14px 16px; }.td-decide { padding:18px 20px; } }
+
+/* ========== Wall formats (2026-12-08): teardown tags in yellow, showcase tags stay violet; each teardown card leads with its angle ========== */
+.td-card .td-tag { color:#ffcb53; }
+.td-card .td-angle { margin:0 0 10px; max-width:none; font-family:'Instrument Serif',Georgia,serif; font-style:italic; font-size:26px; line-height:1.15; color:#fff; }
+.td-card .td-angle + p { font-size:17px; color:#c3c1bd; }
+@media(max-width:600px) { .td-card .td-angle { font-size:24px; }.td-card .td-angle + p { font-size:16px; } }
