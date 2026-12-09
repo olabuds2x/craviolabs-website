@@ -292,8 +292,15 @@
     let orderTrigger;
     let orderLocation = 'page';
     const packageKey = () => packageSelect.selectedOptions[0]?.dataset.key || 'unsure';
-    // the button says what happens next: checkout for the Starter, a reply for the rest
-    const syncSubmit = () => { orderSubmit.textContent = packageKey() === 'starter' ? 'Continue to payment' : 'Send my details'; };
+    // Fixed-scope packs pay straight after the fit check. A pack with no link
+    // here falls back to the email reply, so a missing link never strands a buyer.
+    const checkout = {
+      starter: { url: 'https://buy.stripe.com/eVq9AT5Cx3K90nk2ci9R600', price: '$495' },
+      test: { url: 'https://buy.stripe.com/8x27sLghbgwV5HE4kq9R601', price: '$995' }
+    };
+    const checkoutFor = (pkg) => (checkout[pkg] && checkout[pkg].url ? checkout[pkg] : null);
+    // the button says what happens next: checkout for a fixed-scope pack, a reply for the rest
+    const syncSubmit = () => { orderSubmit.textContent = checkoutFor(packageKey()) ? 'Continue to payment' : 'Send my details'; };
     packageSelect.addEventListener('change', syncSubmit);
     const openOrder = (pkg, location, trigger) => {
       orderTrigger = trigger;
@@ -332,7 +339,7 @@
       orderTrigger?.focus({ preventScroll: true });
     });
     orderDialog.querySelector('.read-pay').addEventListener('click', () => {
-      if (typeof window.va === 'function') window.va('event', { name: 'checkout_click', data: { location: orderLocation, package: 'starter' } });
+      if (typeof window.va === 'function') window.va('event', { name: 'checkout_click', data: { location: orderLocation, package: packageKey() } });
     });
     orderForm.addEventListener('submit', async (event) => {
       event.preventDefault();
@@ -350,24 +357,27 @@
         if (typeof window.va === 'function') window.va('event', { name: 'order_submit', data: { location: orderLocation, package: packageKey() } });
         orderDialog.querySelector('.read-body').hidden = true;
         const done = orderDialog.querySelector('.read-done');
-        // Starter buyers can pay straight away; other packages are scoped by email first
-        // ...unless they aren't running Meta ads yet, in which case we look before taking money
+        // Fixed-scope packs (Starter, Creative Test) pay straight away; the Engine and
+        // "not sure" are scoped by email first. Anyone not running Meta ads yet is
+        // looked at before we take money.
         const noMeta = orderForm.querySelector('select[name="meta_spend"]').selectedOptions[0]?.dataset.fit === 'no';
-        const isStarter = packageKey() === 'starter' && !noMeta;
-        done.querySelector('.read-done-pay').hidden = !isStarter;
-        done.querySelector('.read-done-reply').hidden = isStarter || noMeta;
+        const pack = checkoutFor(packageKey());
+        const canPay = Boolean(pack) && !noMeta;
+        done.querySelector('.read-done-pay').hidden = !canPay;
+        done.querySelector('.read-done-reply').hidden = canPay || noMeta;
         done.querySelector('.read-done-nofit').hidden = !noMeta;
-        if (isStarter) {
+        if (canPay) {
           // prefill the email and tag the payment with the brand, so it matches the fit check
           const pay = done.querySelector('.read-pay');
+          pay.firstChild.textContent = 'Pay ' + pack.price + ' securely ';
           const data = new FormData(orderForm);
-          const url = new URL(pay.href);
+          const url = new URL(pack.url);
           url.searchParams.set('prefilled_email', String(data.get('email') || ''));
           const ref = String(data.get('brand_url') || '').replace(/^https?:\/\//, '').replace(/[^A-Za-z0-9_-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 200);
           if (ref) url.searchParams.set('client_reference_id', ref);
           pay.href = url.toString();
-          // qualified Starter buyers go straight to checkout; the screen below is only a fallback
-          if (typeof window.va === 'function') window.va('event', { name: 'checkout_redirect', data: { location: orderLocation, package: 'starter' } });
+          // qualified buyers go straight to checkout; the screen below is only a fallback
+          if (typeof window.va === 'function') window.va('event', { name: 'checkout_redirect', data: { location: orderLocation, package: packageKey() } });
           setTimeout(() => { window.location.assign(pay.href); }, 300);
         }
         done.hidden = false;
