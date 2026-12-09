@@ -12,12 +12,15 @@ The site does make a few external requests: Calendly for booking links, FormSubm
 index.html              Homepage
 work/                   Concept project pages (career-move, order-the-coffee, shared-notes)
 teardowns/              Creative Teardown pages (ag1, codecademy, graza, hexclad, lmnt). Each is the same template: copy one, change the copy, add a homepage card, the sitemap entry and its place in the Next teardown loop
+prop-firms/             Paid-test landing page for prop-firm marketing teams. noindex and left out of the sitemap. Starter and Test Pack only, with its own copy of the fit-check dialog so ad UTMs survive to Stripe
 assets/
   css/base.css          Font faces, primitives, reveal system
   css/sections.css      Older section-level styles
   css/theme.css         Shared theme overrides: Archivo headlines, pill buttons
   css/launch.css        Page layouts and, from line 190, the current navy and orange colours
   css/identity.css      Current layer: new work goes here
+  css/prop-firms.css    Loaded by /prop-firms only
+  ad-src/               HTML sources for rendered ad images (prop-firms-ads.html makes assets/img/prop-firms) and their fal-generated background photos. Never deployed
   js/main.js            Interactions: reveals, nav, hero reel, video player, order form, analytics events
   fonts/                Self-hosted fonts. Archivo and Instrument Serif are in use; the others are leftovers
   video/                Hero loop and poster, plus render sources that do not deploy
@@ -45,6 +48,8 @@ Deployed on Vercel as a static site. No build command; the output directory is t
 `vercel --prod` uploads the local working directory, not the git tree, so `.gitignore` does not protect anything. `.vercelignore` is an allow-list: only `index.html`, `robots.txt`, `sitemap.xml`, `assets` and `work` ship, and `assets/video` ships only the hero loop and its poster. Add anything new that the site needs, and keep it an allow-list.
 
 ## Notes
+
+- A fit-check form marked `data-attribution` (only /prop-firms) adds the page path and the visitor's `utm_*` codes to the FormSubmit email and passes the `utm_*` codes on to the Stripe Payment Link. Stripe returns them only if the link's confirmation behaviour is set to redirect. The homepage form does not carry the attribute and behaves as before.
 
 - Reveal animations respect `prefers-reduced-motion` and degrade safely without JavaScript (content is visible by default).
 - The hero reel and work pages use made-up brands (Lingo34x, FocusAI, LalaCourse), not client campaigns. Say so once, in the fine print, not on every block.

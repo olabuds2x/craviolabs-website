@@ -299,6 +299,27 @@
       test: { url: 'https://buy.stripe.com/8x27sLghbgwV5HE4kq9R601', price: '$995' }
     };
     const checkoutFor = (pkg) => (checkout[pkg] && checkout[pkg].url ? checkout[pkg] : null);
+    // Paid landing pages mark their form with data-attribution. There, the ad's UTM
+    // codes and the page path go into the fit-check email, and the UTM codes go on
+    // to Stripe. Values are cut to what Stripe accepts (letters, digits, - and _,
+    // 150 characters), and nothing the visitor types is added to any URL or event.
+    const utm = {};
+    if (orderForm.hasAttribute('data-attribution')) {
+      const params = new URLSearchParams(location.search);
+      const addHidden = (name, value) => {
+        const input = document.createElement('input');
+        input.type = 'hidden';
+        input.name = name;
+        input.value = value;
+        orderForm.append(input);
+      };
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach((key) => {
+        const value = (params.get(key) || '').trim().replace(/[^A-Za-z0-9_-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 150);
+        if (value) utm[key] = value;
+      });
+      addHidden('landing_page', location.pathname);
+      Object.keys(utm).forEach((key) => addHidden(key, utm[key]));
+    }
     // the button says what happens next: checkout for a fixed-scope pack, a reply for the rest
     const syncSubmit = () => { orderSubmit.textContent = checkoutFor(packageKey()) ? 'Continue to payment' : 'Send my details'; };
     packageSelect.addEventListener('change', syncSubmit);
@@ -345,7 +366,7 @@
       event.preventDefault();
       orderSubmit.disabled = true;
       orderStatus.textContent = '';
-      subject.value = 'Kalvano order fit check: ' + packageSelect.value;
+      subject.value = (orderForm.dataset.subject || 'Kalvano order fit check') + ': ' + packageSelect.value;
       try {
         const response = await fetch('https://formsubmit.co/ajax/hello@kalvano.com', {
           method: 'POST',
@@ -375,6 +396,7 @@
           url.searchParams.set('prefilled_email', String(data.get('email') || ''));
           const ref = String(data.get('brand_url') || '').replace(/^https?:\/\//, '').replace(/[^A-Za-z0-9_-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 200);
           if (ref) url.searchParams.set('client_reference_id', ref);
+          Object.keys(utm).forEach((key) => url.searchParams.set(key, utm[key]));
           pay.href = url.toString();
           // qualified buyers go straight to checkout; the screen below is only a fallback
           if (typeof window.va === 'function') window.va('event', { name: 'checkout_redirect', data: { location: orderLocation, package: packageKey() } });

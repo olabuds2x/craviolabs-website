@@ -19,6 +19,8 @@
 !/work
 # the Creative Teardown pages, linked from the homepage work section
 !/teardowns
+# the prop-firm paid-test landing page (noindex, not in the sitemap)
+!/prop-firms
 # assets/video holds render sources, 1080 masters, alternate cuts and the score.
 # The site uses only the hero loop and its poster.
 /assets/video/*
@@ -27,3 +29,5 @@
 !/assets/video/kalvano-hero-square-poster.jpg
 # source for the share image (og-v*.jpg): rendered locally, never served
 /assets/og-card.html
+# source for the /prop-firms example ads (rendered to assets/img/prop-firms)
+/assets/ad-src

@@ -1,0 +1,66 @@
+/* /prop-firms only: loaded after identity.css on that page and nowhere else */
+
+/* ---- nav: logo and one CTA ---- */
+.pf-page .nav-cta { white-space:nowrap; }
+
+/* ---- hero: single column, short enough that the angle previews show in the first screen ---- */
+.pf-hero { padding-bottom:0; }
+.pf-hero .hx-inner { max-width:var(--maxw); }
+.pf-hero .hx-kicker { margin-bottom:22px; }
+.pf-hero h1 { max-width:12.5em; font-size:clamp(46px,6.2vw,92px); }
+.pf-hero .hx-lead { max-width:36em; margin-top:28px; }
+.pf-hero .hx-actions { margin-top:30px; }
+
+/* ---- shared section heading ---- */
+.pf-h2 { margin:0; color:var(--cream); font-size:clamp(32px,4vw,54px); line-height:1.08; letter-spacing:-.035em; font-weight:700; text-wrap:balance; }
+
+/* ---- angles ---- */
+.pf-angles { max-width:var(--maxw); margin:0 auto; padding:96px var(--gutter) 88px; box-sizing:content-box; }
+.pf-angle-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; margin-top:40px; }
+.pf-angle { display:flex; flex-direction:column; padding:clamp(20px,2.2vw,28px); border:1px solid #ffffff1f; border-radius:22px; background:#1d1d1d; }
+.pf-angle-name { display:flex; align-items:center; gap:10px; margin:0; font-size:15px; line-height:1.4; font-weight:600; letter-spacing:0; color:#d9cfff; }
+.pf-angle-num { display:inline-grid; place-items:center; min-width:30px; height:24px; padding:0 6px; border-radius:6px; background:#b4a1fb26; color:#d9cfff; font-size:12px; font-weight:700; letter-spacing:.04em; font-variant-numeric:tabular-nums; }
+.pf-angle-copy { margin-top:20px; font-size:16px; line-height:1.65; color:#c9c7c3; }
+
+/* the finished example ad: a 4:5 static, framed like a post in a feed */
+.pf-ad { margin:18px 0 0; }
+.pf-ad img { display:block; width:100%; height:auto; aspect-ratio:4/5; border-radius:14px; box-shadow:0 0 0 1px #ffffff14,0 24px 50px -28px #000c; }
+
+.pf-note { margin-top:20px; font-size:13px; line-height:1.5; color:#a8a6a2; }
+
+/* ---- why Kalvano ---- */
+.pf-why { padding:0 var(--gutter); }
+.pf-why-inner { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:24px 72px; max-width:var(--maxw); margin:0 auto; padding:72px 0 96px; border-top:1px solid #ffffff1f; }
+.pf-why-inner p { align-self:end; max-width:34em; font-size:19px; line-height:1.6; color:#c9c7c3; }
+
+/* ---- packs ---- */
+.pf-packs { scroll-margin-top:80px; }
+.pf-packs .pf-h2 { max-width:var(--maxw); margin:0 auto; text-align:center; }
+.pf-pack-grid { max-width:1080px; margin-left:auto; margin-right:auto; }
+@media(min-width:921px) { .pf-pack-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+.pf-packs .model-price { letter-spacing:-.03em; }
+.pf-packs .test-card .model-cta .btn { border-color:#ffffffa6; }
+.pf-packs-shared { max-width:40em; margin:32px auto 0; text-align:center; font-size:16px; line-height:1.6; color:#c9c7c3; }
+
+/* ---- footer: two columns ---- */
+@media(min-width:921px) { .pf-footer-grid { grid-template-columns:2fr 1fr; } }
+
+/* ---- smaller screens ---- */
+@media(max-width:920px) {
+  .pf-angle-grid { grid-template-columns:1fr; }
+  .pf-why-inner { grid-template-columns:1fr; }
+}
+@media(max-width:600px) {
+  .pf-page .nav-cta { padding-inline:16px; font-size:14px; }
+  .pf-hero h1 { font-size:clamp(36px,10.4vw,52px); }
+  .pf-hero .hx-lead { font-size:17px; margin-top:20px; }
+  .pf-hero .hx-actions .btn { width:100%; justify-content:center; }
+  .pf-angles { padding-block:64px 56px; }
+  .pf-angle-grid { margin-top:28px; gap:18px; }
+  .pf-angle { padding:14px 12px 22px; border-radius:18px; }
+  .pf-angle-name { padding:4px 6px 0; }
+  .pf-angle-copy { padding:0 6px; }
+  .pf-ad { margin-top:14px; }
+  .pf-why-inner { padding:56px 0 64px; }
+  .pf-why-inner p { font-size:17px; }
+}
