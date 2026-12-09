@@ -1564,3 +1564,13 @@ nav::before { background:#161616eb; -webkit-backdrop-filter:blur(16px) saturate(
  .td-show-card-art { order:-1; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
 }
 @media(prefers-reduced-motion:reduce) { .td-show-card-art img { transition:none; } }
+
+/* ========== HexClad showcase (2026-12-08): one concept, so a single-ad layout on the page and the card ========== */
+.td-wall { grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-areas:"b b" "c c" "a d"; }
+.td-show-card-one .td-show-card-art { grid-template-columns:clamp(150px,15vw,200px); }
+.td-show-single { grid-template-columns:minmax(0,520px); justify-content:center; }
+@media(max-width:920px) { .td-wall { grid-template-areas:"b b" "c c" "a d"; } }
+@media(max-width:600px) {
+ .td-show-card-one .td-show-card-art { grid-template-columns:minmax(0,1fr); justify-items:center; }
+ .td-show-card-one .td-show-card-art img { max-width:260px; }
+}
