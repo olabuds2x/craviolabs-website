@@ -1546,3 +1546,21 @@ nav::before { background:#161616eb; -webkit-backdrop-filter:blur(16px) saturate(
  .proof-block .hx-proof .proof-video { padding:0; border:0; }
  .proof-block .hx-proof .proof-video-thumb { max-width:none; border-radius:16px; }
 }
+
+/* ========== Graza showcase card (2026-12-08): a second showcase leads the wall, three teardowns follow ========== */
+.td-wall { grid-template-columns:repeat(3,minmax(0,1fr)); grid-template-areas:"b b b" "a c d"; }
+.td-show-card { flex-direction:row; align-items:center; gap:clamp(24px,4vw,52px); padding:26px 26px 26px 30px; background:radial-gradient(60% 100% at 85% 0%,#d9e25a1c,transparent 70%),#1a1a1a; }
+.td-card.td-show-card .td-tag { color:var(--violet); }
+.td-show-card-copy { flex:1; min-width:0; display:flex; flex-direction:column; align-self:stretch; justify-content:center; }
+.td-show-card-art { flex:none; display:grid; grid-template-columns:repeat(2,clamp(150px,15vw,200px)); gap:12px; }
+.td-show-card-art img { display:block; width:100%; height:auto; aspect-ratio:4/5; border-radius:12px; box-shadow:0 0 0 1px #ffffff1a,0 24px 48px -28px #000; transition:transform .6s var(--e-out); }
+@media(hover:hover) { .td-show-card:hover .td-show-card-art img:first-child { transform:translateY(-4px) rotate(-1.5deg); }.td-show-card:hover .td-show-card-art img:last-child { transform:translateY(-4px) rotate(1.5deg); } }
+@media(max-width:920px) {
+ .td-wall { grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-areas:"b b" "a c" "d d"; }
+ .td-show-card-art { grid-template-columns:repeat(2,clamp(130px,20vw,170px)); }
+}
+@media(max-width:600px) {
+ .td-show-card { flex-direction:column; align-items:stretch; gap:18px; padding:22px 22px 10px; }
+ .td-show-card-art { order:-1; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+}
+@media(prefers-reduced-motion:reduce) { .td-show-card-art img { transition:none; } }
