@@ -29,5 +29,5 @@
 !/assets/video/kalvano-hero-square-poster.jpg
 # source for the share image (og-v*.jpg): rendered locally, never served
 /assets/og-card.html
-# source for the /prop-firms example ads (rendered to assets/img/prop-firms)
+# sources for the /prop-firms concept ads: HTML, display font and photos. Never served
 /assets/ad-src

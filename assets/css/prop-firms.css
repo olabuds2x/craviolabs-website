@@ -26,6 +26,25 @@
 .pf-ad { margin:18px 0 0; }
 .pf-ad img { display:block; width:100%; height:auto; aspect-ratio:4/5; border-radius:14px; box-shadow:0 0 0 1px #ffffff14,0 24px 50px -28px #000c; }
 
+.pf-concept { max-width:44em; margin-top:16px; font-size:15px; line-height:1.6; color:#a8a6a2; }
+@media(min-width:921px) {
+  .pf-angle-grid-3 { grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; }
+  .pf-angle-grid-3 .pf-angle { padding:18px 18px 22px; }
+  .pf-angle-grid-3 .pf-angle-copy { font-size:15px; }
+}
+/* four ads: two angles on the top row, then one angle in two executions across the full width */
+@media(min-width:921px) {
+  .pf-angle-grid-2x2 { grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; }
+  .pf-angle-pair { grid-column:1 / -1; }
+}
+.pf-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; }
+.pf-pair .pf-ad figcaption { display:flex; align-items:center; gap:10px; margin-top:12px; font-size:14px; font-weight:600; color:#d9cfff; }
+.pf-pair .pf-ad figcaption strong { display:inline-grid; place-items:center; width:24px; height:24px; border-radius:6px; background:#b4a1fb26; font-size:12px; }
+.pf-angle-tag { margin-left:6px; padding:3px 9px; border:1px solid #ffffff26; border-radius:999px; font-size:12px; font-weight:600; letter-spacing:.02em; color:#c9c7c3; }
+@media(max-width:600px) {
+  .pf-pair { grid-template-columns:1fr; gap:22px; }
+  .pf-angle-name { flex-wrap:wrap; }
+}
 .pf-note { margin-top:20px; font-size:13px; line-height:1.5; color:#a8a6a2; }
 
 /* ---- why Kalvano ---- */

@@ -12,6 +12,7 @@ The site does make a few external requests: Calendly for booking links, FormSubm
 index.html              Homepage
 work/                   Concept project pages (career-move, order-the-coffee, shared-notes)
 teardowns/              Creative Teardown pages (ag1, codecademy, graza, hexclad, lmnt). Each is the same template: copy one, change the copy, add a homepage card, the sitemap entry and its place in the Next teardown loop
+deliverables/prop-firm-concepts/  Source files, all generation rounds and the record for the /prop-firms concept ads. Never deployed
 prop-firms/             Paid-test landing page for prop-firm marketing teams. noindex and left out of the sitemap. Starter and Test Pack only, with its own copy of the fit-check dialog so ad UTMs survive to Stripe
 assets/
   css/base.css          Font faces, primitives, reveal system
@@ -20,7 +21,7 @@ assets/
   css/launch.css        Page layouts and, from line 190, the current navy and orange colours
   css/identity.css      Current layer: new work goes here
   css/prop-firms.css    Loaded by /prop-firms only
-  ad-src/               HTML sources for rendered ad images (prop-firms-ads.html makes assets/img/prop-firms) and their fal-generated background photos. Never deployed
+  ad-src/               Source for the /prop-firms maze ad (northstar-maze.html, Fraunces, photo). The other three ads are client-supplied files. Never deployed
   js/main.js            Interactions: reveals, nav, hero reel, video player, order form, analytics events
   fonts/                Self-hosted fonts. Archivo and Instrument Serif are in use; the others are leftovers
   video/                Hero loop and poster, plus render sources that do not deploy

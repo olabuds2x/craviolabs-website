@@ -1,0 +1,47 @@
+<!doctype html>
+<!-- Source for the /prop-firms concept ad "Trade the market. Not the rulebook." (execution B, maze) for
+     Northstar Capital, a fictional prop firm (1080 x 1350, 4:5). The other three ads on the page are
+     client-supplied finished files. Photo generated with GPT Image 2.6 via fal, with no text in it.
+     Type is set with real fonts: Fraunces (OFL, fonts/) and Hanken Grotesk (site font).
+     Render #northstar-rulebook at 1080 x 1350. Excluded from deploy in .vercelignore. -->
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>Northstar Capital concept ad</title>
+<style>
+@font-face{font-family:'Fraunces';font-weight:400 900;src:url('fonts/fraunces-latin.woff2') format('woff2')}
+@font-face{font-family:'Hanken';font-weight:100 900;src:url('../fonts/hanken-grotesk-latin.woff2') format('woff2')}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#555;display:flex;flex-direction:column;gap:40px;padding:40px;align-items:flex-start;-webkit-font-smoothing:antialiased}
+:root{--bone:#F1ECE2;--sage:#9DBE8F;--ink:#0E1A12}
+.ad{position:relative;isolation:isolate;width:1080px;height:1350px;overflow:hidden;padding:84px 78px 80px;display:flex;flex-direction:column;color:var(--bone);font-family:'Hanken',system-ui,sans-serif}
+.ad > .photo{position:absolute;z-index:-2;background-repeat:no-repeat;background-size:cover}
+/* wordmark, matching the stacked NORTHSTAR / CAPITAL lockup in the other three ads */
+.mark{display:flex;flex-direction:column;gap:6px;line-height:1}
+.mark b{font-size:32px;font-weight:700;letter-spacing:.2em}
+.mark span{font-size:21px;font-weight:500;letter-spacing:.52em;color:#D9D3C8}
+h1{font-family:'Fraunces',Georgia,serif;font-weight:640;font-variation-settings:'opsz' 48,'SOFT' 0,'WONK' 0;letter-spacing:-.028em;line-height:1.0}
+h1 span{display:block}
+h1 .s{color:var(--sage)}
+.cta{display:inline-flex;align-items:center;gap:18px;align-self:flex-start;padding:27px 40px 28px;border-radius:8px;background:var(--sage);color:var(--ink);font-size:33px;font-weight:650;letter-spacing:-.005em}
+.cta i{font-style:normal;font-weight:500}
+
+.maze{background:#16341d}
+.maze .photo{left:0;right:0;top:300px;height:1360px;background-image:url('photos/ardwell-maze.jpg');background-position:50% 0;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 120px)}
+.maze h1{margin-top:80px;font-size:96px}
+.rules{list-style:none;margin-top:38px;display:grid;gap:14px}
+.rules li{position:relative;padding-left:26px;font-size:33px;line-height:1.25;font-weight:450;color:#E7E2D8}
+.rules li::before{content:'';position:absolute;left:0;top:7px;bottom:6px;width:3px;border-radius:2px;background:var(--sage)}
+.maze .cta{margin-top:40px}
+</style></head><body>
+
+<div class="ad maze" id="northstar-rulebook">
+ <div class="photo"></div>
+ <p class="mark"><b>NORTHSTAR</b><span>CAPITAL</span></p>
+ <h1><span>Trade the market.</span><span class="s">Not the rulebook.</span></h1>
+ <ul class="rules">
+  <li>No consistency rule</li>
+  <li>No minimum profitable days</li>
+  <li>No maximum trading days</li>
+ </ul>
+ <span class="cta">Start your challenge <i>→</i></span>
+</div>
+
+</body></html>
