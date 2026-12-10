@@ -21,6 +21,9 @@
 !/teardowns
 # the prop-firm paid-test landing page (noindex, not in the sitemap)
 !/prop-firms
+# the Privacy policy and Order and refund terms, linked from the fit check and footer
+!/privacy
+!/terms
 # assets/video holds render sources, 1080 masters, alternate cuts and the score.
 # The site uses only the hero loop and its poster.
 /assets/video/*

@@ -3,49 +3,118 @@
 /* ---- nav: logo and one CTA ---- */
 .pf-page .nav-cta { white-space:nowrap; }
 
-/* ---- hero: single column, short enough that the angle previews show in the first screen ---- */
-.pf-hero { padding-bottom:0; }
+/* ---- hero: copy left, the work right, nothing competing with either ---- */
+.pf-hero::before { content:none; }
+.pf-hero { padding-bottom:24px; }
 .pf-hero .hx-inner { max-width:var(--maxw); }
-.pf-hero .hx-kicker { margin-bottom:22px; }
-.pf-hero h1 { max-width:12.5em; font-size:clamp(46px,6.2vw,92px); }
-.pf-hero .hx-lead { max-width:36em; margin-top:28px; }
-.pf-hero .hx-actions { margin-top:30px; }
+.pf-eyebrow { margin:0; font-size:15px; font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:#c7b7ff; }
+.pf-hero h1 { margin-top:22px; font-size:clamp(40px,4.05vw,62px); line-height:1.02; }
+.pf-hero h1 .hl:first-child .hl-i { color:var(--cream); }
+.pf-hero .hx-lead { max-width:26em; margin-top:26px; font-size:clamp(17px,1.4vw,20px); line-height:1.55; color:#c9c7c3; }
+.pf-hero .hx-actions { margin-top:34px; }
+.pf-hero .btn-primary,.pf-hero .btn-primary:hover { box-shadow:none; }
+.pf-hero .hx-micro { margin-top:16px; font-size:15px; color:#a8a6a2; }
+@media(min-width:921px) {
+  .pf-hero .hx-grid { grid-template-columns:minmax(0,1.12fr) minmax(0,1fr); gap:clamp(40px,5vw,80px); align-items:center; }
+  /* centre the copy on the ads themselves, not on the ads plus their caption */
+  .pf-hero .hx-main { padding-bottom:39px; }
+}
+
+/* the three ads: one lead and two beside it, every ad whole at 4:5 */
+.pf-hero-ads { margin:0; }
+.pf-hero-stack { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,1fr); gap:16px; margin:0; padding:0; list-style:none; }
+.pf-hero-lead { grid-row:1 / 3; display:flex; }
+.pf-hero-lead a { flex:1; }
+.pf-hero-stack .pf-hero-lead img { height:100%; object-fit:cover; }
+.pf-hero-ad { min-width:0; }
+.pf-hero-ad a { display:block; overflow:hidden; border-radius:14px; box-shadow:0 0 0 1px var(--hair); cursor:zoom-in; transition:transform .5s var(--e-out),box-shadow .5s ease; }
+.pf-hero-ad img { display:block; width:100%; height:auto; aspect-ratio:4/5; }
+.pf-hero-ad a:focus-visible { outline:2px solid var(--accent); outline-offset:4px; }
+.pf-hero-ads figcaption { margin-top:18px; text-align:center; font-size:14px; line-height:1.5; color:#a8a6a2; }
+@media(hover:hover) { .pf-hero-ad a:hover { transform:translateY(-3px); box-shadow:0 0 0 1px var(--hair-strong),0 22px 40px -26px #000; } }
+.anim .pf-hero-ad { animation:k-up 1s var(--e-out) both; }
+.anim .pf-hero-ad:nth-child(1) { animation-delay:.25s; }.anim .pf-hero-ad:nth-child(2) { animation-delay:.35s; }.anim .pf-hero-ad:nth-child(3) { animation-delay:.45s; }
+.anim .pf-hero-ads figcaption,.anim .pf-eyebrow { animation:k-up .9s var(--e-out) .5s both; }
+.anim .pf-eyebrow { animation-delay:0s; }
+@media(prefers-reduced-motion:reduce) { .pf-hero-ad a { transition:none; } .pf-hero-ad a:hover { transform:none; } }
+
+/* full-size view of a hero ad */
+.pf-zoom { margin:auto; padding:0; width:min(560px,calc(100vw - 32px)); max-height:calc(100dvh - 32px); overflow:visible; border:0; background:none; }
+.pf-zoom::backdrop { background:#000d; }
+.pf-zoom img { display:block; width:100%; height:auto; max-height:calc(100dvh - 32px); object-fit:contain; border-radius:12px; }
+.pf-zoom-close { position:absolute; top:-14px; right:-14px; display:grid; place-items:center; width:44px; height:44px; border:1px solid #ffffff40; border-radius:50%; background:#1b1b1b; color:#fff; font-size:24px; line-height:1; cursor:pointer; }
+.pf-zoom-close:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+
+/* ---- testimonial, moved out of the hero ---- */
+.pf-voice { padding:0 var(--gutter); }
+.pf-voice-inner { max-width:var(--maxw); margin:0 auto; padding:40px 0 0; text-align:center; }
+.pf-voice blockquote { margin:0; }
+.pf-voice blockquote p { margin:0 auto; max-width:30em; font-size:clamp(19px,1.7vw,23px); line-height:1.4; letter-spacing:-.015em; color:var(--cream); text-wrap:balance; }
+.pf-voice figcaption { display:inline-flex; align-items:center; gap:10px; margin-top:16px; font-size:14px; line-height:1.4; color:#a8a6a2; }
+.pf-voice figcaption img { flex:none; width:40px; height:40px; border-radius:50%; object-fit:cover; box-shadow:0 0 0 1px var(--hair-strong); }
+.pf-voice figcaption strong { color:#edebe7; font-weight:600; margin-right:4px; }
 
 /* ---- shared section heading ---- */
 .pf-h2 { margin:0; color:var(--cream); font-size:clamp(32px,4vw,54px); line-height:1.08; letter-spacing:-.035em; font-weight:700; text-wrap:balance; }
 
-/* ---- angles ---- */
-.pf-angles { max-width:var(--maxw); margin:0 auto; padding:96px var(--gutter) 88px; box-sizing:content-box; }
-.pf-angle-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; margin-top:40px; }
-.pf-angle { display:flex; flex-direction:column; padding:clamp(20px,2.2vw,28px); border:1px solid #ffffff1f; border-radius:22px; background:#1d1d1d; }
-.pf-angle-name { display:flex; align-items:center; gap:10px; margin:0; font-size:15px; line-height:1.4; font-weight:600; letter-spacing:0; color:#d9cfff; }
+/* ---- sample ads ---- */
+.pf-angles { max-width:var(--maxw); margin:0 auto; padding:96px var(--gutter) 96px; box-sizing:content-box; scroll-margin-top:60px; }
+.pf-angles-head { max-width:50em; }
+.pf-angles-head .launch-kicker { display:block; margin-bottom:18px; }
+.pf-concept { max-width:44em; margin-top:18px; font-size:15px; line-height:1.6; color:#a8a6a2; }
 .pf-angle-num { display:inline-grid; place-items:center; min-width:30px; height:24px; padding:0 6px; border-radius:6px; background:#b4a1fb26; color:#d9cfff; font-size:12px; font-weight:700; letter-spacing:.04em; font-variant-numeric:tabular-nums; }
-.pf-angle-copy { margin-top:20px; font-size:16px; line-height:1.65; color:#c9c7c3; }
 
-/* the finished example ad: a 4:5 static, framed like a post in a feed */
-.pf-ad { margin:18px 0 0; }
+/* funnel stage: each group of ads opens with where in the funnel it runs */
+.pf-stage { display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 16px; margin:64px 0 22px; padding-top:20px; border-top:1px solid var(--hair); }
+.pf-stage-label { font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:#c7b7ff; }
+.pf-stage p { margin:0; font-size:16px; line-height:1.5; color:#c9c7c3; }
+
+/* the finished ad, framed like a post in a feed */
+.pf-ad { margin:0; }
 .pf-ad img { display:block; width:100%; height:auto; aspect-ratio:4/5; border-radius:14px; box-shadow:0 0 0 1px #ffffff14,0 24px 50px -28px #000c; }
 
-.pf-concept { max-width:44em; margin-top:16px; font-size:15px; line-height:1.6; color:#a8a6a2; }
+/* prospecting: two ads side by side, each with its reasoning */
+.pf-showcase { display:grid; grid-template-columns:1fr; gap:20px; }
+.pf-case { display:flex; flex-direction:column; padding:clamp(16px,1.8vw,22px); border:1px solid var(--hair); border-radius:22px; background:#1d1d1d; }
+.pf-case-body { padding:24px 6px 6px; }
+.pf-case-name { display:flex; align-items:center; gap:12px; margin:0; font-size:22px; line-height:1.25; font-weight:650; letter-spacing:-.02em; color:var(--cream); }
+
+/* the trader's question in the editorial serif: the insight the ad answers */
+.pf-case-q { margin:16px 0 0; font-family:'Instrument Serif',Georgia,serif; font-style:italic; font-weight:400; font-size:clamp(23px,2vw,27px); line-height:1.28; letter-spacing:-.005em; color:#d9cfff; text-wrap:pretty; }
+.pf-case-why { display:grid; gap:0; margin:22px 0 0; }
+.pf-case-why div { padding:14px 0; border-top:1px solid var(--hair); }
+.pf-case-why div:last-child { padding-bottom:0; }
+.pf-case-why dt { font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:#a8a6a2; }
+.pf-case-why dd { margin:6px 0 0; font-size:16px; line-height:1.6; color:#e4e2de; }
+
+/* optional second execution under the maze, collapsed so it costs no scroll */
+.pf-alt { margin-top:18px; border-top:1px solid var(--hair); padding-top:10px; }
+.pf-alt summary { display:inline-flex; align-items:center; gap:8px; min-height:44px; cursor:pointer; font-size:14px; font-weight:600; color:#d9cfff; list-style:none; }
+.pf-alt summary::-webkit-details-marker { display:none; }
+.pf-alt summary::before { content:'+'; display:inline-grid; place-items:center; width:22px; height:22px; border-radius:6px; background:#b4a1fb26; font-size:15px; line-height:1; }
+.pf-alt[open] summary::before { content:'\2212'; }
+.pf-alt summary:focus-visible { outline:2px solid var(--accent); outline-offset:3px; border-radius:6px; }
+.pf-alt-ad { margin:8px 0 0; max-width:240px; }
+.pf-alt-ad img { display:block; width:100%; height:auto; aspect-ratio:4/5; border-radius:10px; box-shadow:0 0 0 1px #ffffff14; }
+.pf-alt-ad figcaption { margin-top:10px; font-size:14px; line-height:1.5; color:#a8a6a2; }
+
+/* retargeting: its own beat, on the ad's green field, the largest ad on the page */
+.pf-feature { display:grid; grid-template-columns:1fr; gap:28px; padding:clamp(18px,4vw,56px); border:1px solid #ffffff17; border-radius:28px; background:radial-gradient(120% 90% at 100% 0%,#17402f 0%,transparent 60%),#0d261c; }
+.pf-feature .pf-ad { order:-1; }
+.pf-feature .pf-ad img { box-shadow:0 0 0 1px #ffffff1f,0 34px 70px -30px #000; }
+.pf-feature-title { margin:16px 0 0; max-width:16em; font-size:clamp(28px,3.1vw,44px); line-height:1.08; letter-spacing:-.035em; font-weight:650; color:var(--cream); text-wrap:balance; }
+.pf-feature .pf-angle-num { background:#ffffff1a; color:#e6f1ea; }
+.pf-feature .pf-case-name { color:#e6f1ea; font-size:18px; }
+.pf-feature .pf-case-q { color:#e6f1ea; }
+.pf-feature .pf-case-why div { border-top-color:#ffffff1f; }
+.pf-feature .pf-case-why dt { color:#9ec4ad; }
+.pf-feature-note { margin:20px 0 0; font-size:13px; line-height:1.5; color:#9ec4ad; }
+
 @media(min-width:921px) {
-  .pf-angle-grid-3 { grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; }
-  .pf-angle-grid-3 .pf-angle { padding:18px 18px 22px; }
-  .pf-angle-grid-3 .pf-angle-copy { font-size:15px; }
+  .pf-showcase { grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; }
+  .pf-feature { grid-template-columns:minmax(0,1fr) minmax(0,460px); gap:clamp(40px,5vw,80px); align-items:center; }
+  .pf-feature .pf-ad { order:0; }
 }
-/* four ads: two angles on the top row, then one angle in two executions across the full width */
-@media(min-width:921px) {
-  .pf-angle-grid-2x2 { grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; }
-  .pf-angle-pair { grid-column:1 / -1; }
-}
-.pf-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; }
-.pf-pair .pf-ad figcaption { display:flex; align-items:center; gap:10px; margin-top:12px; font-size:14px; font-weight:600; color:#d9cfff; }
-.pf-pair .pf-ad figcaption strong { display:inline-grid; place-items:center; width:24px; height:24px; border-radius:6px; background:#b4a1fb26; font-size:12px; }
-.pf-angle-tag { margin-left:6px; padding:3px 9px; border:1px solid #ffffff26; border-radius:999px; font-size:12px; font-weight:600; letter-spacing:.02em; color:#c9c7c3; }
-@media(max-width:600px) {
-  .pf-pair { grid-template-columns:1fr; gap:22px; }
-  .pf-angle-name { flex-wrap:wrap; }
-}
-.pf-note { margin-top:20px; font-size:13px; line-height:1.5; color:#a8a6a2; }
 
 /* ---- why Kalvano ---- */
 .pf-why { padding:0 var(--gutter); }
@@ -62,24 +131,28 @@
 .pf-packs-shared { max-width:40em; margin:32px auto 0; text-align:center; font-size:16px; line-height:1.6; color:#c9c7c3; }
 
 /* ---- footer: two columns ---- */
+
 @media(min-width:921px) { .pf-footer-grid { grid-template-columns:2fr 1fr; } }
 
 /* ---- smaller screens ---- */
 @media(max-width:920px) {
-  .pf-angle-grid { grid-template-columns:1fr; }
   .pf-why-inner { grid-template-columns:1fr; }
 }
 @media(max-width:600px) {
   .pf-page .nav-cta { padding-inline:16px; font-size:14px; }
-  .pf-hero h1 { font-size:clamp(36px,10.4vw,52px); }
-  .pf-hero .hx-lead { font-size:17px; margin-top:20px; }
+  .pf-hero h1 { font-size:clamp(30px,8.7vw,46px); line-height:1.05; }
+  .pf-eyebrow { font-size:13px; }
   .pf-hero .hx-actions .btn { width:100%; justify-content:center; }
-  .pf-angles { padding-block:64px 56px; }
-  .pf-angle-grid { margin-top:28px; gap:18px; }
-  .pf-angle { padding:14px 12px 22px; border-radius:18px; }
-  .pf-angle-name { padding:4px 6px 0; }
-  .pf-angle-copy { padding:0 6px; }
-  .pf-ad { margin-top:14px; }
+  .pf-hero-stack { gap:10px; }
+  .pf-voice-inner { padding-top:32px; }
+  .pf-hero-ad a { border-radius:10px; }
+  .pf-angles { padding-block:72px 64px; }
+  .pf-stage { margin:44px 0 16px; }
+  .pf-case { padding:12px 12px 18px; border-radius:18px; }
+  .pf-case-body { padding:20px 6px 4px; }
+  .pf-case-name { font-size:20px; }
+  .pf-case-q { font-size:22px; }
+  .pf-feature { border-radius:20px; }
   .pf-why-inner { padding:56px 0 64px; }
   .pf-why-inner p { font-size:17px; }
 }
